@@ -29,7 +29,7 @@ extension String {
         return isNegativeScoreEntry ? -magnitude : magnitude
     }
 
-    /// The text with only a leading minus sign and digits, dropping anything else a paste or hardware keyboard brings in
+    /// The text with only a leading minus sign and digits, dropping anything else a paste or hardware keyboard includes
     var sanitizedScoreEntry: String {
         (isNegativeScoreEntry ? "-" : "") + filter(\.isWholeNumber)
     }

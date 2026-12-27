@@ -249,7 +249,6 @@ struct GameView: View {
         .tint(.accentColor)
     }
 
-    
     private var roundsButton: some View {
         Button(action: showRounds) {
             Label(.rounds, systemImage: mode.iconString)
