@@ -54,7 +54,10 @@ struct GameView: View {
     /// GameListView applies this, since it knows when any game is showing
     @AppStorage("keep-screen-on") private var keepScreenOn = true
 
+    @AppStorage("roundViewMode") private var mode: RoundViewMode = .table
+
     @AppStorage("playerSortOrder") private var sortOrder: PlayerSortOrder = .forward
+
     private var sortedPlayers: [Player] {
         game.players.sorted(using: sortOrder.sortPredicate)
     }
@@ -246,9 +249,10 @@ struct GameView: View {
         .tint(.accentColor)
     }
 
+    
     private var roundsButton: some View {
         Button(action: showRounds) {
-            Label(.rounds, systemImage: "tablecells")
+            Label(.rounds, systemImage: mode.iconString)
         }
         .accessibilityIdentifier("show-rounds")
         .keyboardShortcut("r", modifiers: [.command, .shift])

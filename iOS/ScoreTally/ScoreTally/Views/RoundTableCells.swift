@@ -259,6 +259,21 @@ enum RoundViewMode: String, CaseIterable {
             .statsMode
         }
     }
+
+    var iconString: String {
+        switch self {
+        case .table:
+            return "tablecells"
+        case .race:
+            return "chart.line.uptrend.xyaxis"
+        case .stats:
+            return "trophy.fill"
+        }
+    }
+
+    var icon: Image {
+        Image(systemName: iconString)
+    }
 }
 
 /// A round with its place in the game, which the editor and delete confirmation show
